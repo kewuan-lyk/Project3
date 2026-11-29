@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b14" />
+    <title>Sonic Canvas</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; color: #f5f7ff; background: radial-gradient(circle at 50% 44%, #24305a 0, #10172d 32%, #090b14 72%); }
+      main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; text-align: center; }
+      .topbar { position: absolute; top: 24px; right: 28px; display: flex; align-items: center; gap: 10px; color: #aab5d2; font-size: 13px; }
+      select { color: #f5f7ff; background: #ffffff18; border: 1px solid #8ce8ff44; border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer; }
+      select:focus-visible { outline: 3px solid #8ce8e7; outline-offset: 3px; }
+      .eyebrow { margin: 0 0 16px; color: #85e7e2; font-size: 12px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 5.5rem); letter-spacing: -.06em; line-height: 1.05; }
+      .intro { margin: 18px 0 0; color: #aab5d2; font-size: clamp(14px, 2vw, 18px); }
+      .meter { position: relative; width: min(330px, 84vw); aspect-ratio: 1; display: grid; place-items: center; margin: 22px 0 10px; border-radius: 50%; background: radial-gradient(circle, #1c2c50 0, #121b34 52%, #11172b 60%, transparent 61%); box-shadow: 0 0 90px #55d7e226, inset 0 0 65px #7b8fff18; border: 1px solid #8ce8ff26; transform: scale(var(--pulse, 1)); transition: transform .1s ease-out, box-shadow .1s ease-out; }
+      .meter::before, .meter::after { content: ''; position: absolute; inset: 8%; border: 1px solid #7cdce74d; border-radius: 50%; }
+      .meter::after { inset: 16%; border-color: #ad8cff30; }
+      .reading { z-index: 1; font-size: clamp(5rem, 20vw, 9rem); font-weight: 750; line-height: 1; letter-spacing: -.09em; font-variant-numeric: tabular-nums; text-shadow: 0 0 35px #7bf4ec7d; }
+      .unit { z-index: 1; position: absolute; bottom: 22%; color: #8aa4c7; font-size: 12px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+      .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(650px, 100%); gap: 10px; margin: 4px 0 22px; }
+      .metric { padding: 12px 8px; border: 1px solid #8ce8ff25; border-radius: 14px; background: #ffffff0a; }
+      .metric-label { display: block; color: #aab5d2; font-size: 12px; }
+      .metric-value { display: block; margin-top: 4px; font-size: clamp(17px, 3vw, 24px); font-weight: 750; font-variant-numeric: tabular-nums; }
+      @media (max-width: 520px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      button { appearance: none; border: 1px solid #6fa7bb66; border-radius: 999px; padding: 13px 22px; background: #ffffff12; color: #f4f8ff; font: inherit; font-weight: 650; cursor: pointer; transition: background .2s, transform .2s; }
+      button:hover { background: #ffffff25; transform: translateY(-2px); }
+      button:focus-visible { outline: 3px solid #8ce8e7; outline-offset: 3px; }
+      button.primary { color: #071522; background: #8ce8e7; border-color: #8ce8e7; }
+      button.primary:hover { background: #b6faf3; }
+      #fileInput { display: none; }
+      #status { min-height: 24px; margin: 18px 0 0; color: #aab5d2; font-size: 14px; }
+      #status.error { color: #ffb5c4; }
+      @media (prefers-reduced-motion: reduce) { .meter, button { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="topbar">
+        <label for="language" data-i18n="languageLabel">Language</label>
+        <select id="language" aria-label="Language">
+          <option value="en" selected>English</option>
+          <option value="zh">中文</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+      <p class="eyebrow" data-i18n="eyebrow">Live audio experiment</p>
+      <h1>Sonic Canvas</h1>
+      <p class="intro" data-i18n="tagline">Make sound your first brushstroke.</p>
+      <div class="meter" id="meter" aria-label="Average volume · 0–255">
+        <span class="reading" id="volume">000</span>
+        <span class="unit" data-i18n="volume">Average volume · 0–255</span>
+      </div>
+      <div class="metrics" id="analysis" role="group" aria-label="Frequency analysis">
+        <div class="metric"><span class="metric-label" data-i18n="bassLabel">Bass</span><strong class="metric-value" id="bass">0%</strong></div>
+        <div class="metric"><span class="metric-label" data-i18n="midLabel">Mid</span><strong class="metric-value" id="mid">0%</strong></div>
+        <div class="metric"><span class="metric-label" data-i18n="trebleLabel">Treble</span><strong class="metric-value" id="treble">0%</strong></div>
+        <div class="metric"><span class="metric-label" data-i18n="pitchLabel">Dominant frequency</span><strong class="metric-value" id="pitch">0 Hz</strong></div>
+      </div>
+      <div class="controls">
+        <button class="primary" id="micButton" type="button" data-i18n="micButton">Turn on microphone</button>
+        <button id="uploadButton" type="button" data-i18n="uploadButton">Upload music file</button>
+        <input id="fileInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" aria-label="Choose an MP3 or WAV file" />
+      </div>
+      <p id="status" role="status" aria-live="polite">Choose an audio source and watch the number move.</p>
+    </main>
+    <script defer src="./audioMath.js"></script>
+    <script defer src="./audioInput.js"></script>
+    <script defer src="./app.js"></script>
+  </body>
+</html>
