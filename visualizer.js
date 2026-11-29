@@ -68,7 +68,7 @@
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          hue: 180 + this.audio.treble * 140 + Math.random() * 28,
+          hue: 330 + this.audio.treble * 140 + Math.random() * 28,
         })
       }
     }

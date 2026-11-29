@@ -243,7 +243,7 @@ const audio = new AudioInput(
     art?.updateAudio({ bass, mid, treble, dominantHz, isBeat })
   },
 )
-
+audio.setSensitivity(sensitivityInput.value)
 sensitivityInput.addEventListener('input', () => {
   audio.setSensitivity(sensitivityInput.value)
   sensitivityValue.value = `${audio.sensitivity.toFixed(1)}x`
