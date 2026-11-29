@@ -110,9 +110,35 @@ describe('AudioInput', () => {
     vi.stubGlobal('cancelAnimationFrame', vi.fn())
     const input = new AudioInput(() => {})
     expect(await input.startDemo()).toBe(true)
-    expect(player.src).toBe('./demo.m4a')
+    expect(player.src).toBe('./demo.mp3')
     expect(source.connect).toHaveBeenCalledWith(analyser)
     expect(player.play).toHaveBeenCalledOnce()
+    input.stop()
+  })
+
+  it('falls back to the M4A demo when MP3 playback fails', async () => {
+    const sources = []
+    vi.stubGlobal('Audio', class {
+      set src(value) { this.source = value; sources.push(value) }
+      addEventListener() {}
+      play() { return this.source.endsWith('.mp3') ? Promise.reject(new Error('Unsupported format')) : Promise.resolve() }
+      pause() {}
+      removeAttribute() {}
+    })
+    vi.stubGlobal('AudioContext', class {
+      sampleRate = 48000
+      destination = {}
+      async resume() {}
+      createAnalyser() {
+        return { fftSize: 2048, frequencyBinCount: 1024, getByteTimeDomainData: data => data.fill(128), getByteFrequencyData: data => data.fill(0), connect() {}, disconnect() {} }
+      }
+      createMediaElementSource() { return { connect() {}, disconnect() {} } }
+    })
+    vi.stubGlobal('requestAnimationFrame', () => 1)
+    vi.stubGlobal('cancelAnimationFrame', vi.fn())
+    const input = new AudioInput(() => {})
+    expect(await input.startDemo()).toBe(true)
+    expect(sources).toEqual(['./demo.mp3', './demo.m4a'])
     input.stop()
   })
 })

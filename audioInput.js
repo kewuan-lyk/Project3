@@ -120,7 +120,12 @@ class AudioInput {
   }
 
   async startDemo() {
-    return this.startMedia('./demo.m4a')
+    try {
+      return await this.startMedia('./demo.mp3')
+    } catch (error) {
+      if (error?.name === 'UnsupportedAudioError') throw error
+      return this.startMedia('./demo.m4a')
+    }
   }
 
   async startMedia(src, revokeOnStop = false, beforePlay) {
