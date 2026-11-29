@@ -45,9 +45,10 @@
     return loudestValue > 0 ? Math.round(loudestIndex * sampleRate / fftSize) : 0
   }
 
-  /** Detect a bass pulse above both the noise floor and recent average. */
+  /** Require a bass pulse to beat both the recent average and the noise floor. */
   function detectBeat(currentBass, energyHistory, threshold = 1.3) {
-    if (!Number.isFinite(currentBass) || currentBass <= 0.15 ||
+    const noiseFloor = 0.15
+    if (!Number.isFinite(currentBass) || currentBass <= noiseFloor ||
         !Number.isFinite(threshold) || threshold <= 0 || !energyHistory?.length) return false
 
     let total = 0
@@ -58,7 +59,8 @@
         count += 1
       }
     }
-    return count > 0 && currentBass > (total / count) * threshold
+    // A silent history should not make every tiny rise count as a beat.
+    return count > 0 && currentBass > Math.max(total / count, noiseFloor) * threshold
   }
 
   const api = Object.freeze({ extractFrequencyBands, estimateDominantFrequency, detectBeat })

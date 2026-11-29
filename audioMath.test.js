@@ -41,4 +41,10 @@ describe('audioMath', () => {
     expect(detectBeat(0.5, history)).toBe(true)
     expect(detectBeat(0.1, history)).toBe(false)
   })
+
+  it('does not mistake a small rise after silence for a beat', () => {
+    const silentHistory = [0, 0, 0, 0]
+    expect(detectBeat(0.16, silentHistory)).toBe(false)
+    expect(detectBeat(0.3, silentHistory)).toBe(true)
+  })
 })
