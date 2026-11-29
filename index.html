@@ -49,8 +49,10 @@
       .actions button.capture:hover { background: linear-gradient(100deg, rgba(96, 223, 220, .22), rgba(143, 106, 246, .23), rgba(245, 103, 183, .21)); }
       .actions button:disabled { opacity: .55; cursor: wait; transform: none; }
       .panel[hidden] { display: none; }
-      .panel-toggle { position: fixed; z-index: 3; top: 20px; right: 22px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(183, 218, 244, .28); border-radius: 11px; background: rgba(13, 17, 29, .55); color: #cce8f0; box-shadow: 0 8px 25px rgba(0, 0, 0, .22); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); font: 700 19px/1 ui-monospace, monospace; cursor: pointer; transition: opacity .2s, background .2s; }
-      .panel-toggle:hover, .panel-toggle:focus-visible { opacity: 1; background: rgba(22, 34, 49, .85); }
+      .top-actions { position: fixed; z-index: 3; top: 20px; right: 22px; display: flex; gap: 8px; }
+      .top-actions button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(183, 218, 244, .28); border-radius: 11px; background: rgba(13, 17, 29, .55); color: #cce8f0; box-shadow: 0 8px 25px rgba(0, 0, 0, .22); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); font: 700 19px/1 ui-monospace, monospace; cursor: pointer; transition: opacity .2s, background .2s; }
+      .top-actions button:hover, .top-actions button:focus-visible { opacity: 1; background: rgba(22, 34, 49, .85); }
+      .guide-button { color: #8deee7 !important; border-color: rgba(131, 236, 229, .45) !important; }
       .panel-toggle.is-hidden { opacity: .17; }
       #fileInput { display: none; }
       #status { min-height: 18px; margin: 15px 0 0; color: #a9b8cc; font-size: 11px; line-height: 1.45; }
@@ -64,13 +66,26 @@
       .record-dialog form { display: flex; gap: 10px; margin-top: 23px; }
       .record-dialog button { flex: 1; min-height: 42px; padding: 8px; border: 1px solid rgba(181, 211, 234, .24); border-radius: 10px; background: #243044; color: #f4f8ff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
       .record-dialog button.primary { border-color: #83ece5; background: #83ece5; color: #071721; }
+      .guide-dialog { width: min(540px, calc(100vw - 28px)); max-height: min(720px, calc(100vh - 28px)); overflow-y: auto; padding: 28px; border: 1px solid rgba(139, 239, 236, .35); border-radius: 22px; background: linear-gradient(145deg, #111b2b, #0c101d); color: #f4f8ff; box-shadow: 0 28px 100px rgba(0, 0, 0, .7); }
+      .guide-dialog::backdrop { background: rgba(2, 6, 15, .76); backdrop-filter: blur(8px); }
+      .guide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+      .guide-dialog h2 { margin: 0; font-size: 26px; letter-spacing: -.04em; }
+      .guide-dialog .guide-intro { margin: 10px 0 22px; color: #b7c7db; font-size: 14px; line-height: 1.5; }
+      .guide-close { width: 34px; height: 34px; flex: none; border: 1px solid rgba(181, 211, 234, .24); border-radius: 9px; background: rgba(255, 255, 255, .06); color: #f4f8ff; font-family: inherit; font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; }
+      .guide-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+      .guide-list li { padding: 14px 16px; border: 1px solid rgba(174, 206, 240, .13); border-radius: 13px; background: rgba(255, 255, 255, .035); }
+      .guide-list strong { display: block; margin-bottom: 4px; color: #8deee7; font-size: 13px; }
+      .guide-list span { display: block; color: #b7c7db; font-size: 13px; line-height: 1.45; }
       @media (max-width: 600px) { .panel { left: 12px; bottom: 12px; padding: 18px; max-height: min(470px, calc(100vh - 24px)); } h1 { font-size: 18px; } }
       @media (prefers-reduced-motion: reduce) { .actions button, .mode-switch button, #levelFill { transition: none; } }
     </style>
   </head>
   <body>
     <canvas id="artCanvas" role="img" aria-label="Audio reactive generative art"></canvas>
-    <button class="panel-toggle" id="panelToggle" type="button" aria-controls="controlPanel" aria-expanded="true" aria-label="Hide controls" title="Hide controls"><span aria-hidden="true">☷</span></button>
+    <div class="top-actions">
+      <button class="guide-button" id="guideButton" type="button" aria-haspopup="dialog" aria-controls="guideDialog" aria-label="User guide" title="User guide">?</button>
+      <button class="panel-toggle" id="panelToggle" type="button" aria-controls="controlPanel" aria-expanded="true" aria-label="Hide controls" title="Hide controls"><span aria-hidden="true">☷</span></button>
+    </div>
     <aside class="panel" aria-label="Sonic Canvas controls" id="controlPanel">
       <div class="panel-header">
         <div class="brand"><span class="brand-icon" aria-hidden="true"></span><div><p class="eyebrow" data-i18n="eyebrow">LIVE AUDIO ART</p><h1>Sonic Canvas</h1></div></div>
@@ -111,6 +126,21 @@
         <button type="submit" value="play" data-i18n="playOnlyButton">Play only</button>
         <button class="primary" type="submit" value="record" data-i18n="recordButton">Record &amp; play</button>
       </form>
+    </dialog>
+    <dialog class="guide-dialog" id="guideDialog" aria-labelledby="guideTitle" aria-describedby="guideIntro">
+      <div class="guide-head">
+        <div><p class="eyebrow" data-i18n="guideEyebrow">GET STARTED</p><h2 id="guideTitle" data-i18n="guideTitle">User guide</h2></div>
+        <button class="guide-close" id="guideClose" type="button" aria-label="Close guide" title="Close guide">×</button>
+      </div>
+      <p class="guide-intro" id="guideIntro" data-i18n="guideIntro">Make sound, shape the artwork, and save what you create.</p>
+      <ol class="guide-list">
+        <li><strong data-i18n="guideSourceTitle">1 · Choose a sound source</strong><span data-i18n="guideSourceBody">Turn on your microphone, upload an MP3/WAV file, or play the built-in demo. Allow microphone access when your browser asks.</span></li>
+        <li><strong data-i18n="guideModeTitle">2 · Switch visual modes</strong><span data-i18n="guideModeBody">Nebula Pulse reacts with a glowing ring and particles; Wave Terrain draws layered sound waves.</span></li>
+        <li><strong data-i18n="guideSensitivityTitle">3 · Adjust sensitivity</strong><span data-i18n="guideSensitivityBody">Move the 0.5x–2.5x slider to make quiet sound subtler or the artwork more intense.</span></li>
+        <li><strong data-i18n="guideDataTitle">4 · Read the signal</strong><span data-i18n="guideDataBody">Input Level shows 0–255 volume. Bass, Mid, and Treble show energy; Pitch shows the strongest frequency in Hz.</span></li>
+        <li><strong data-i18n="guideSaveTitle">5 · Save your work</strong><span data-i18n="guideSaveBody">Capture Poster downloads a PNG. When uploading music, choose Record & play to download a video with the full song after it ends.</span></li>
+        <li><strong data-i18n="guideClearTitle">6 · Enjoy a clean canvas</strong><span data-i18n="guideClearBody">Use the top-right menu button or press Space outside controls to hide or show the panel.</span></li>
+      </ol>
     </dialog>
     <script defer src="./audioMath.js"></script>
     <script defer src="./audioInput.js"></script>
