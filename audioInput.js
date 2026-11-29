@@ -59,7 +59,7 @@ class AudioInput {
     this.objectUrl = null
     this.energyHistory = []
     this.onVolume(0)
-    this.onAnalysis({ bass: 0, mid: 0, treble: 0, dominantFrequency: 0, beat: false })
+    this.onAnalysis({ bass: 0, mid: 0, treble: 0, dominantFrequency: 0, beat: false, dominantHz: 0, isBeat: false })
   }
 
   startMeter(generation) {
@@ -74,7 +74,7 @@ class AudioInput {
       const bands = extractFrequencyBands(spectrum, this.context.sampleRate, this.analyser.fftSize)
       const dominantFrequency = estimateDominantFrequency(spectrum, this.context.sampleRate, this.analyser.fftSize)
       const beat = detectBeat(bands.bass, this.energyHistory)
-      this.onAnalysis({ ...bands, dominantFrequency, beat })
+      this.onAnalysis({ ...bands, dominantFrequency, beat, dominantHz: dominantFrequency, isBeat: beat })
       this.energyHistory.push(bands.bass)
       if (this.energyHistory.length > 60) this.energyHistory.shift()
       this.frameId = requestAnimationFrame(tick)

@@ -1,118 +1,82 @@
 const { AudioInput } = globalThis.SonicCanvasAudio
+const { CanvasArt } = globalThis.SonicCanvasVisuals
 
 const translations = {
   en: {
-    eyebrow: 'Live audio experiment',
-    languageLabel: 'Language',
-    tagline: 'Make sound your first brushstroke.',
-    volume: 'Average volume · 0–255',
-    micButton: 'Turn on microphone',
-    micOffButton: 'Turn off microphone',
-    micStopped: 'Microphone is off.',
-    analysisLabel: 'Frequency analysis',
-    bassLabel: 'Bass',
-    midLabel: 'Mid',
-    trebleLabel: 'Treble',
-    pitchLabel: 'Dominant frequency',
-    uploadButton: 'Upload music file',
-    fileLabel: 'Choose an MP3 or WAV file',
-    ready: 'Choose an audio source and watch the number move.',
-    requesting: 'Requesting microphone access…',
-    micReady: 'Microphone is on. Try speaking or clapping.',
-    loading: 'Loading your music…',
-    playing: 'Playing: {name}',
-    ended: 'Playback ended. Choose another audio source.',
+    eyebrow: 'LIVE AUDIO ART', modeLabel: 'VISUAL MODE', nebulaMode: 'Nebula Pulse', terrainMode: 'Wave Terrain',
+    volume: 'INPUT LEVEL', bassLabel: 'Bass', midLabel: 'Mid', trebleLabel: 'Treble', pitchLabel: 'Pitch',
+    controlsLabel: 'Sonic Canvas controls', canvasLabel: 'Audio reactive generative art', analysisLabel: 'Frequency analysis', languageLabel: 'Language',
+    micButton: 'Turn on microphone', micOffButton: 'Turn off microphone', uploadButton: 'Upload music', fileLabel: 'Choose an MP3 or WAV file',
+    ready: 'Choose an audio source to begin.', requesting: 'Requesting microphone access…', micReady: 'Microphone is on. Try speaking or clapping.',
+    micStopped: 'Microphone is off.', loading: 'Loading your music…', playing: 'Playing: {name}', ended: 'Playback ended. Choose another audio source.',
     micDenied: 'Microphone access was denied. Allow it in your browser settings and try again.',
-    micMissing: 'No microphone was found. Connect one and try again.',
-    micBusy: 'The microphone could not be started. Check whether another app is using it.',
+    micMissing: 'No microphone was found. Connect one and try again.', micBusy: 'The microphone could not be started. Check whether another app is using it.',
     micUnavailable: 'Microphone access is unavailable here. Open this page on localhost or HTTPS.',
     audioUnavailable: 'Your browser does not support Web Audio. Try a current browser.',
+    canvasUnavailable: 'This browser does not support Canvas 2D. Audio controls are still available.',
     micFailed: 'Could not start the microphone. Please check your device and try again.',
-    fileType: 'Please choose an MP3 or WAV music file.',
-    fileFailed: 'Could not play this file. Try another MP3 or WAV file.',
+    fileType: 'Please choose an MP3 or WAV music file.', fileFailed: 'Could not play this file. Try another MP3 or WAV file.',
   },
   zh: {
-    eyebrow: '实时声音实验',
-    languageLabel: '语言',
-    tagline: '让声音成为画布上的第一笔。',
-    volume: '平均音量 · 0–255',
-    micButton: '开启麦克风',
-    micOffButton: '关闭麦克风',
-    micStopped: '麦克风已关闭。',
-    analysisLabel: '频率分析',
-    bassLabel: '低音',
-    midLabel: '中音',
-    trebleLabel: '高音',
-    pitchLabel: '主频率',
-    uploadButton: '上传音乐文件',
-    fileLabel: '选择 MP3 或 WAV 文件',
-    ready: '选择声音来源，看看数字如何跳动。',
-    requesting: '正在请求麦克风权限…',
-    micReady: '麦克风已开启，试着说话或拍手。',
-    loading: '正在载入音乐…',
-    playing: '正在播放：{name}',
-    ended: '播放结束，可以继续选择声音来源。',
+    eyebrow: '实时声音艺术', modeLabel: '视觉模式', nebulaMode: '星云脉冲', terrainMode: '声波山脉',
+    volume: '输入音量', bassLabel: '低音', midLabel: '中音', trebleLabel: '高音', pitchLabel: '主频率',
+    controlsLabel: '声波画布控制栏', canvasLabel: '随声音变化的生成式艺术', analysisLabel: '频率分析', languageLabel: '语言',
+    micButton: '开启麦克风', micOffButton: '关闭麦克风', uploadButton: '上传音乐', fileLabel: '选择 MP3 或 WAV 文件',
+    ready: '选择声音来源，开始绘画。', requesting: '正在请求麦克风权限…', micReady: '麦克风已开启，试着说话或拍手。',
+    micStopped: '麦克风已关闭。', loading: '正在载入音乐…', playing: '正在播放：{name}', ended: '播放结束，可以继续选择声音来源。',
     micDenied: '麦克风权限被拒绝。请在浏览器设置中允许访问后重试。',
-    micMissing: '没有找到麦克风。请连接麦克风后重试。',
-    micBusy: '无法启动麦克风。请检查是否被其他应用占用。',
+    micMissing: '没有找到麦克风。请连接麦克风后重试。', micBusy: '无法启动麦克风。请检查是否被其他应用占用。',
     micUnavailable: '这里无法使用麦克风。请通过 localhost 或 HTTPS 打开网页。',
     audioUnavailable: '浏览器不支持 Web Audio。请使用较新的浏览器。',
+    canvasUnavailable: '浏览器不支持 Canvas 2D，但声音控制仍可使用。',
     micFailed: '无法开启麦克风，请检查设备后重试。',
-    fileType: '请选择 MP3 或 WAV 音乐文件。',
-    fileFailed: '无法播放这个文件，请换一个 MP3 或 WAV 文件试试。',
+    fileType: '请选择 MP3 或 WAV 音乐文件。', fileFailed: '无法播放这个文件，请换一个 MP3 或 WAV 文件试试。',
   },
   es: {
-    eyebrow: 'Experimento de audio en vivo',
-    languageLabel: 'Idioma',
-    tagline: 'Haz del sonido tu primera pincelada.',
-    volume: 'Volumen medio · 0–255',
-    micButton: 'Activar micrófono',
-    micOffButton: 'Desactivar micrófono',
-    micStopped: 'El micrófono está apagado.',
-    analysisLabel: 'Análisis de frecuencias',
-    bassLabel: 'Graves',
-    midLabel: 'Medios',
-    trebleLabel: 'Agudos',
-    pitchLabel: 'Frecuencia dominante',
-    uploadButton: 'Subir archivo de música',
-    fileLabel: 'Elegir un archivo MP3 o WAV',
-    ready: 'Elige una fuente de audio y observa cómo cambia el número.',
-    requesting: 'Solicitando acceso al micrófono…',
-    micReady: 'El micrófono está activo. Habla o da una palmada.',
-    loading: 'Cargando tu música…',
-    playing: 'Reproduciendo: {name}',
-    ended: 'Terminó la reproducción. Elige otra fuente de audio.',
+    eyebrow: 'ARTE DE AUDIO EN VIVO', modeLabel: 'MODO VISUAL', nebulaMode: 'Pulso nebular', terrainMode: 'Terreno sonoro',
+    volume: 'NIVEL DE ENTRADA', bassLabel: 'Graves', midLabel: 'Medios', trebleLabel: 'Agudos', pitchLabel: 'Frecuencia',
+    controlsLabel: 'Controles de Sonic Canvas', canvasLabel: 'Arte generativo que responde al sonido', analysisLabel: 'Análisis de frecuencias', languageLabel: 'Idioma',
+    micButton: 'Activar micrófono', micOffButton: 'Desactivar micrófono', uploadButton: 'Subir música', fileLabel: 'Elegir un archivo MP3 o WAV',
+    ready: 'Elige una fuente de audio para empezar.', requesting: 'Solicitando acceso al micrófono…', micReady: 'El micrófono está activo. Habla o da una palmada.',
+    micStopped: 'El micrófono está apagado.', loading: 'Cargando tu música…', playing: 'Reproduciendo: {name}', ended: 'Terminó la reproducción. Elige otra fuente de audio.',
     micDenied: 'Se denegó el acceso al micrófono. Permítelo en el navegador e inténtalo de nuevo.',
-    micMissing: 'No se encontró ningún micrófono. Conecta uno e inténtalo de nuevo.',
-    micBusy: 'No se pudo iniciar el micrófono. Comprueba si otra aplicación lo está usando.',
+    micMissing: 'No se encontró ningún micrófono. Conecta uno e inténtalo de nuevo.', micBusy: 'No se pudo iniciar el micrófono. Comprueba si otra aplicación lo está usando.',
     micUnavailable: 'El micrófono no está disponible aquí. Abre la página en localhost o HTTPS.',
     audioUnavailable: 'Tu navegador no admite Web Audio. Prueba con un navegador actualizado.',
+    canvasUnavailable: 'Este navegador no admite Canvas 2D. Los controles de audio siguen disponibles.',
     micFailed: 'No se pudo iniciar el micrófono. Revisa el dispositivo e inténtalo de nuevo.',
-    fileType: 'Elige un archivo de música MP3 o WAV.',
-    fileFailed: 'No se pudo reproducir el archivo. Prueba con otro MP3 o WAV.',
+    fileType: 'Elige un archivo de música MP3 o WAV.', fileFailed: 'No se pudo reproducir el archivo. Prueba con otro MP3 o WAV.',
   },
 }
 
+const canvas = document.querySelector('#artCanvas')
+const panel = document.querySelector('#controlPanel')
 const languageSelect = document.querySelector('#language')
 const statusElement = document.querySelector('#status')
-const volumeElement = document.querySelector('#volume')
-const meterElement = document.querySelector('#meter')
 const fileInput = document.querySelector('#fileInput')
 const micButton = document.querySelector('#micButton')
-const analysisGroup = document.querySelector('#analysis')
+const nebulaButton = document.querySelector('#nebulaButton')
+const terrainButton = document.querySelector('#terrainButton')
+const modeSwitch = document.querySelector('#modeSwitch')
+const volumeElement = document.querySelector('#volume')
+const levelFill = document.querySelector('#levelFill')
 const bassElement = document.querySelector('#bass')
 const midElement = document.querySelector('#mid')
 const trebleElement = document.querySelector('#treble')
 const pitchElement = document.querySelector('#pitch')
+const analysisGroup = document.querySelector('#analysis')
+let language = 'en'
+let mode = 'nebula'
 let micActive = false
 let micPending = false
-let language = 'en'
+let sourceRequest = 0
 let statusKey = 'ready'
 let statusName = ''
 let statusIsError = false
+let art = null
 
 function translate(key, name = '') {
-  return translations[language][key].replace('{name}', name)
+  return (translations[language][key] || translations.en[key] || key).replace('{name}', name)
 }
 
 function renderStatus() {
@@ -132,42 +96,67 @@ function updateMicButton() {
   micButton.setAttribute('aria-pressed', String(micActive || micPending))
 }
 
+function updateModeButtons() {
+  nebulaButton.classList.toggle('active', mode === 'nebula')
+  terrainButton.classList.toggle('active', mode === 'terrain')
+  nebulaButton.setAttribute('aria-pressed', String(mode === 'nebula'))
+  terrainButton.setAttribute('aria-pressed', String(mode === 'terrain'))
+}
+
 function renderLanguage() {
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : language
   document.querySelectorAll('[data-i18n]').forEach(element => {
     element.textContent = translate(element.dataset.i18n)
   })
-  fileInput.setAttribute('aria-label', translate('fileLabel'))
-  meterElement.setAttribute('aria-label', translate('volume'))
   languageSelect.setAttribute('aria-label', translate('languageLabel'))
+  panel.setAttribute('aria-label', translate('controlsLabel'))
+  canvas.setAttribute('aria-label', translate('canvasLabel'))
+  modeSwitch.setAttribute('aria-label', translate('modeLabel'))
   analysisGroup.setAttribute('aria-label', translate('analysisLabel'))
+  fileInput.setAttribute('aria-label', translate('fileLabel'))
   updateMicButton()
   renderStatus()
 }
 
 function microphoneErrorKey(error) {
-  if (error?.name === 'NotAllowedError' || error?.name === 'PermissionDeniedError' || error?.name === 'SecurityError') return 'micDenied'
-  if (error?.name === 'NotFoundError' || error?.name === 'DevicesNotFoundError') return 'micMissing'
-  if (error?.name === 'NotReadableError' || error?.name === 'TrackStartError') return 'micBusy'
+  if (['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(error?.name)) return 'micDenied'
+  if (['NotFoundError', 'DevicesNotFoundError'].includes(error?.name)) return 'micMissing'
+  if (['NotReadableError', 'TrackStartError'].includes(error?.name)) return 'micBusy'
   if (error?.name === 'MicrophoneUnavailableError') return 'micUnavailable'
   if (error?.name === 'UnsupportedAudioError') return 'audioUnavailable'
   return 'micFailed'
 }
 
+try {
+  art = new CanvasArt(canvas)
+} catch {
+  setStatus('canvasUnavailable', true)
+}
+
 const audio = new AudioInput(
   value => {
     volumeElement.textContent = String(value).padStart(3, '0')
-    meterElement.style.setProperty('--pulse', String(1 + value / 1200))
+    levelFill.style.width = `${Math.round(value / 255 * 100)}%`
+    art?.updateAudio({ volume: value })
   },
   () => setStatus('ended'),
-  ({ bass, mid, treble, dominantFrequency }) => {
+  ({ bass, mid, treble, dominantHz, isBeat }) => {
     bassElement.textContent = `${Math.round(bass * 100)}%`
     midElement.textContent = `${Math.round(mid * 100)}%`
     trebleElement.textContent = `${Math.round(treble * 100)}%`
-    pitchElement.textContent = `${dominantFrequency} Hz`
+    pitchElement.textContent = `${dominantHz} Hz`
+    art?.updateAudio({ bass, mid, treble, dominantHz, isBeat })
   },
 )
 
+function selectMode(nextMode) {
+  mode = nextMode
+  art?.setMode(nextMode)
+  updateModeButtons()
+}
+
+nebulaButton.addEventListener('click', () => selectMode('nebula'))
+terrainButton.addEventListener('click', () => selectMode('terrain'))
 languageSelect.addEventListener('change', () => {
   language = languageSelect.value
   renderLanguage()
@@ -175,6 +164,7 @@ languageSelect.addEventListener('change', () => {
 
 micButton.addEventListener('click', async () => {
   if (micActive || micPending) {
+    sourceRequest += 1
     audio.stop()
     micActive = false
     micPending = false
@@ -183,20 +173,26 @@ micButton.addEventListener('click', async () => {
     return
   }
 
+  const request = ++sourceRequest
   micPending = true
   updateMicButton()
   setStatus('requesting')
   try {
-    if (await audio.startMicrophone()) {
+    const started = await audio.startMicrophone()
+    if (request !== sourceRequest) return
+    if (started) {
       micActive = true
       setStatus('micReady')
     }
   } catch (error) {
+    if (request !== sourceRequest) return
     micActive = false
     setStatus(microphoneErrorKey(error), true)
   } finally {
-    micPending = false
-    updateMicButton()
+    if (request === sourceRequest) {
+      micPending = false
+      updateMicButton()
+    }
   }
 })
 
@@ -209,16 +205,18 @@ fileInput.addEventListener('change', async () => {
     setStatus('fileType', true)
     return
   }
+  const request = ++sourceRequest
   micActive = false
   micPending = false
   updateMicButton()
   setStatus('loading')
   try {
-    if (await audio.startFile(file)) setStatus('playing', false, file.name)
+    if (await audio.startFile(file) && request === sourceRequest) setStatus('playing', false, file.name)
   } catch (error) {
-    setStatus(error?.name === 'UnsupportedAudioError' ? 'audioUnavailable' : 'fileFailed', true)
+    if (request === sourceRequest) setStatus(error?.name === 'UnsupportedAudioError' ? 'audioUnavailable' : 'fileFailed', true)
   }
 })
 
 window.addEventListener('pagehide', () => { void audio.close().catch(() => {}) })
 renderLanguage()
+updateModeButtons()
