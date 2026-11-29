@@ -5,12 +5,12 @@ const { capturePoster } = globalThis.SonicCanvasPoster
 const translations = {
   en: {
     eyebrow: 'LIVE AUDIO ART', modeLabel: 'VISUAL MODE', nebulaMode: 'Nebula Pulse', terrainMode: 'Wave Terrain',
-    volume: 'INPUT LEVEL', bassLabel: 'Bass', midLabel: 'Mid', trebleLabel: 'Treble', pitchLabel: 'Pitch',
+    volume: 'INPUT LEVEL', sensitivityLabel: 'SENSITIVITY', bassLabel: 'Bass', midLabel: 'Mid', trebleLabel: 'Treble', pitchLabel: 'Pitch',
     controlsLabel: 'Sonic Canvas controls', canvasLabel: 'Audio reactive generative art', analysisLabel: 'Frequency analysis', languageLabel: 'Language',
-    micButton: 'Turn on microphone', micOffButton: 'Turn off microphone', uploadButton: 'Upload music', captureButton: 'Capture Poster', fileLabel: 'Choose an MP3 or WAV file',
+    micButton: 'Turn on microphone', micOffButton: 'Turn off microphone', uploadButton: 'Upload music', demoButton: 'Play Demo Track', demoOffButton: 'Stop Demo Track', captureButton: 'Capture Poster', fileLabel: 'Choose an MP3 or WAV file',
     panelHide: 'Hide controls', panelShow: 'Show controls', capturing: 'Rendering your poster…', posterSaved: 'Poster download started.', posterFailed: 'Could not save the poster. Please try again.',
     ready: 'Choose an audio source to begin.', requesting: 'Requesting microphone access…', micReady: 'Microphone is on. Try speaking or clapping.',
-    micStopped: 'Microphone is off.', loading: 'Loading your music…', playing: 'Playing: {name}', ended: 'Playback ended. Choose another audio source.',
+    micStopped: 'Microphone is off.', loading: 'Loading your music…', playing: 'Playing: {name}', demoPlaying: 'Playing demo: Ghosts & Heroes', demoStopped: 'Demo stopped.', demoFailed: 'Could not play the demo track. Please try again.', ended: 'Playback ended. Choose another audio source.',
     micDenied: 'Microphone access was denied. Allow it in your browser settings and try again.',
     micMissing: 'No microphone was found. Connect one and try again.', micBusy: 'The microphone could not be started. Check whether another app is using it.',
     micUnavailable: 'Microphone access is unavailable here. Open this page on localhost or HTTPS.',
@@ -21,12 +21,12 @@ const translations = {
   },
   zh: {
     eyebrow: '实时声音艺术', modeLabel: '视觉模式', nebulaMode: '星云脉冲', terrainMode: '声波山脉',
-    volume: '输入音量', bassLabel: '低音', midLabel: '中音', trebleLabel: '高音', pitchLabel: '主频率',
+    volume: '输入音量', sensitivityLabel: '敏感度', bassLabel: '低音', midLabel: '中音', trebleLabel: '高音', pitchLabel: '主频率',
     controlsLabel: '声波画布控制栏', canvasLabel: '随声音变化的生成式艺术', analysisLabel: '频率分析', languageLabel: '语言',
-    micButton: '开启麦克风', micOffButton: '关闭麦克风', uploadButton: '上传音乐', captureButton: '保存海报', fileLabel: '选择 MP3 或 WAV 文件',
+    micButton: '开启麦克风', micOffButton: '关闭麦克风', uploadButton: '上传音乐', demoButton: '播放内置示例音乐', demoOffButton: '停止示例音乐', captureButton: '保存海报', fileLabel: '选择 MP3 或 WAV 文件',
     panelHide: '隐藏控制栏', panelShow: '展开控制栏', capturing: '正在生成海报…', posterSaved: '海报已开始下载。', posterFailed: '无法保存海报，请重试。',
     ready: '选择声音来源，开始绘画。', requesting: '正在请求麦克风权限…', micReady: '麦克风已开启，试着说话或拍手。',
-    micStopped: '麦克风已关闭。', loading: '正在载入音乐…', playing: '正在播放：{name}', ended: '播放结束，可以继续选择声音来源。',
+    micStopped: '麦克风已关闭。', loading: '正在载入音乐…', playing: '正在播放：{name}', demoPlaying: '正在播放示例：Ghosts & Heroes', demoStopped: '示例音乐已停止。', demoFailed: '无法播放示例音乐，请重试。', ended: '播放结束，可以继续选择声音来源。',
     micDenied: '麦克风权限被拒绝。请在浏览器设置中允许访问后重试。',
     micMissing: '没有找到麦克风。请连接麦克风后重试。', micBusy: '无法启动麦克风。请检查是否被其他应用占用。',
     micUnavailable: '这里无法使用麦克风。请通过 localhost 或 HTTPS 打开网页。',
@@ -37,12 +37,12 @@ const translations = {
   },
   es: {
     eyebrow: 'ARTE DE AUDIO EN VIVO', modeLabel: 'MODO VISUAL', nebulaMode: 'Pulso nebular', terrainMode: 'Terreno sonoro',
-    volume: 'NIVEL DE ENTRADA', bassLabel: 'Graves', midLabel: 'Medios', trebleLabel: 'Agudos', pitchLabel: 'Frecuencia',
+    volume: 'NIVEL DE ENTRADA', sensitivityLabel: 'SENSIBILIDAD', bassLabel: 'Graves', midLabel: 'Medios', trebleLabel: 'Agudos', pitchLabel: 'Frecuencia',
     controlsLabel: 'Controles de Sonic Canvas', canvasLabel: 'Arte generativo que responde al sonido', analysisLabel: 'Análisis de frecuencias', languageLabel: 'Idioma',
-    micButton: 'Activar micrófono', micOffButton: 'Desactivar micrófono', uploadButton: 'Subir música', captureButton: 'Capturar póster', fileLabel: 'Elegir un archivo MP3 o WAV',
+    micButton: 'Activar micrófono', micOffButton: 'Desactivar micrófono', uploadButton: 'Subir música', demoButton: 'Reproducir demo', demoOffButton: 'Detener demo', captureButton: 'Capturar póster', fileLabel: 'Elegir un archivo MP3 o WAV',
     panelHide: 'Ocultar controles', panelShow: 'Mostrar controles', capturing: 'Creando el póster…', posterSaved: 'La descarga del póster ha comenzado.', posterFailed: 'No se pudo guardar el póster. Inténtalo de nuevo.',
     ready: 'Elige una fuente de audio para empezar.', requesting: 'Solicitando acceso al micrófono…', micReady: 'El micrófono está activo. Habla o da una palmada.',
-    micStopped: 'El micrófono está apagado.', loading: 'Cargando tu música…', playing: 'Reproduciendo: {name}', ended: 'Terminó la reproducción. Elige otra fuente de audio.',
+    micStopped: 'El micrófono está apagado.', loading: 'Cargando tu música…', playing: 'Reproduciendo: {name}', demoPlaying: 'Reproduciendo demo: Ghosts & Heroes', demoStopped: 'Demo detenida.', demoFailed: 'No se pudo reproducir la demo. Inténtalo de nuevo.', ended: 'Terminó la reproducción. Elige otra fuente de audio.',
     micDenied: 'Se denegó el acceso al micrófono. Permítelo en el navegador e inténtalo de nuevo.',
     micMissing: 'No se encontró ningún micrófono. Conecta uno e inténtalo de nuevo.', micBusy: 'No se pudo iniciar el micrófono. Comprueba si otra aplicación lo está usando.',
     micUnavailable: 'El micrófono no está disponible aquí. Abre la página en localhost o HTTPS.',
@@ -61,6 +61,9 @@ const languageSelect = document.querySelector('#language')
 const statusElement = document.querySelector('#status')
 const fileInput = document.querySelector('#fileInput')
 const micButton = document.querySelector('#micButton')
+const demoButton = document.querySelector('#demoButton')
+const sensitivityInput = document.querySelector('#sensitivity')
+const sensitivityValue = document.querySelector('#sensitivityValue')
 const nebulaButton = document.querySelector('#nebulaButton')
 const terrainButton = document.querySelector('#terrainButton')
 const modeSwitch = document.querySelector('#modeSwitch')
@@ -75,6 +78,8 @@ let language = 'en'
 let mode = 'nebula'
 let micActive = false
 let micPending = false
+let demoActive = false
+let demoPending = false
 let sourceRequest = 0
 let statusKey = 'ready'
 let statusName = ''
@@ -102,6 +107,11 @@ function setStatus(key, isError = false, name = '') {
 function updateMicButton() {
   micButton.textContent = translate(micActive || micPending ? 'micOffButton' : 'micButton')
   micButton.setAttribute('aria-pressed', String(micActive || micPending))
+}
+
+function updateDemoButton() {
+  demoButton.textContent = translate(demoActive || demoPending ? 'demoOffButton' : 'demoButton')
+  demoButton.setAttribute('aria-pressed', String(demoActive || demoPending))
 }
 
 function updatePanelToggle() {
@@ -137,7 +147,9 @@ function renderLanguage() {
   modeSwitch.setAttribute('aria-label', translate('modeLabel'))
   analysisGroup.setAttribute('aria-label', translate('analysisLabel'))
   fileInput.setAttribute('aria-label', translate('fileLabel'))
+  sensitivityInput.setAttribute('aria-label', translate('sensitivityLabel'))
   updateMicButton()
+  updateDemoButton()
   updatePanelToggle()
   renderStatus()
 }
@@ -163,7 +175,12 @@ const audio = new AudioInput(
     levelFill.style.width = `${Math.round(value / 255 * 100)}%`
     art?.updateAudio({ volume: value })
   },
-  () => setStatus('ended'),
+  () => {
+    demoActive = false
+    demoPending = false
+    updateDemoButton()
+    setStatus('ended')
+  },
   ({ bass, mid, treble, dominantHz, isBeat }) => {
     latestAnalysis = { bass, mid, treble, dominantHz }
     bassElement.textContent = `${Math.round(bass * 100)}%`
@@ -173,6 +190,11 @@ const audio = new AudioInput(
     art?.updateAudio({ bass, mid, treble, dominantHz, isBeat })
   },
 )
+
+sensitivityInput.addEventListener('input', () => {
+  audio.setSensitivity(sensitivityInput.value)
+  sensitivityValue.value = `${audio.sensitivity.toFixed(1)}x`
+})
 
 function selectMode(nextMode) {
   mode = nextMode
@@ -228,6 +250,9 @@ micButton.addEventListener('click', async () => {
   }
 
   const request = ++sourceRequest
+  demoActive = false
+  demoPending = false
+  updateDemoButton()
   micPending = true
   updateMicButton()
   setStatus('requesting')
@@ -251,6 +276,40 @@ micButton.addEventListener('click', async () => {
 })
 
 document.querySelector('#uploadButton').addEventListener('click', () => fileInput.click())
+demoButton.addEventListener('click', async () => {
+  if (demoActive || demoPending) {
+    sourceRequest += 1
+    audio.stop()
+    demoActive = false
+    demoPending = false
+    updateDemoButton()
+    setStatus('demoStopped')
+    return
+  }
+
+  const request = ++sourceRequest
+  micActive = false
+  micPending = false
+  updateMicButton()
+  demoPending = true
+  updateDemoButton()
+  setStatus('loading')
+  try {
+    const started = await audio.startDemo()
+    if (request !== sourceRequest) return
+    if (started) {
+      demoActive = true
+      setStatus('demoPlaying')
+    }
+  } catch (error) {
+    if (request === sourceRequest) setStatus(error?.name === 'UnsupportedAudioError' ? 'audioUnavailable' : 'demoFailed', true)
+  } finally {
+    if (request === sourceRequest) {
+      demoPending = false
+      updateDemoButton()
+    }
+  }
+})
 fileInput.addEventListener('change', async () => {
   const file = fileInput.files?.[0]
   fileInput.value = ''
@@ -260,6 +319,9 @@ fileInput.addEventListener('change', async () => {
     return
   }
   const request = ++sourceRequest
+  demoActive = false
+  demoPending = false
+  updateDemoButton()
   micActive = false
   micPending = false
   updateMicButton()

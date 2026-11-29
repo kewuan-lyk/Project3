@@ -32,6 +32,11 @@ class AudioInput {
     this.frameId = null
     this.generation = 0
     this.energyHistory = []
+    this.sensitivity = 1
+  }
+
+  setSensitivity(value) {
+    this.sensitivity = Math.min(2.5, Math.max(0.5, Number(value) || 1))
   }
 
   async getContext() {
@@ -69,9 +74,10 @@ class AudioInput {
       if (generation !== this.generation || !this.analyser) return
       this.analyser.getByteTimeDomainData(waveform)
       this.analyser.getByteFrequencyData(spectrum)
-      this.onVolume(averageVolume(waveform))
+      this.onVolume(Math.min(255, Math.round(averageVolume(waveform) * this.sensitivity)))
 
-      const bands = extractFrequencyBands(spectrum, this.context.sampleRate, this.analyser.fftSize)
+      const rawBands = extractFrequencyBands(spectrum, this.context.sampleRate, this.analyser.fftSize)
+      const bands = Object.fromEntries(Object.entries(rawBands).map(([name, energy]) => [name, Math.min(1, energy * this.sensitivity)]))
       const dominantFrequency = estimateDominantFrequency(spectrum, this.context.sampleRate, this.analyser.fftSize)
       const beat = detectBeat(bands.bass, this.energyHistory)
       this.onAnalysis({ ...bands, dominantFrequency, beat, dominantHz: dominantFrequency, isBeat: beat })
@@ -110,14 +116,22 @@ class AudioInput {
 
   async startFile(file) {
     if (!/\.(mp3|wav)$/i.test(file?.name || '')) throw namedError('UnsupportedFileError')
+    return this.startMedia(URL.createObjectURL(file), true)
+  }
+
+  async startDemo() {
+    return this.startMedia('./demo.m4a')
+  }
+
+  async startMedia(src, revokeOnStop = false) {
     this.stop()
     const generation = this.generation
+    if (revokeOnStop) this.objectUrl = src
     try {
       const context = await this.getContext()
       if (generation !== this.generation) return false
-      this.objectUrl = URL.createObjectURL(file)
       this.player = new Audio()
-      this.player.src = this.objectUrl
+      this.player.src = src
       this.analyser = context.createAnalyser()
       this.analyser.fftSize = 2048
       this.source = context.createMediaElementSource(this.player)

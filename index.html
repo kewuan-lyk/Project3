@@ -20,7 +20,7 @@
       .eyebrow { margin: 0 0 3px; color: #8deee7; font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
       h1 { margin: 0; font-size: 20px; line-height: 1.1; letter-spacing: -.045em; white-space: nowrap; }
       select { max-width: 108px; padding: 7px 8px; border: 1px solid rgba(194, 221, 255, .19); border-radius: 9px; background: rgba(255,255,255,.07); color: #ecf6ff; font: inherit; font-size: 12px; cursor: pointer; }
-      button:focus-visible, select:focus-visible { outline: 2px solid #86f4ed; outline-offset: 3px; }
+      button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #86f4ed; outline-offset: 3px; }
       .section-label { display: block; margin: 21px 0 9px; color: #91a2bc; font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
       .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; border: 1px solid rgba(174, 206, 240, .13); border-radius: 13px; background: rgba(3, 7, 17, .42); }
       .mode-switch button { min-height: 37px; border: 0; border-radius: 9px; background: transparent; color: #9caac1; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; transition: background .2s, color .2s; }
@@ -31,6 +31,10 @@
       #volume { font-size: 25px; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
       .level-track { height: 4px; margin-top: 9px; border-radius: 999px; background: rgba(183, 217, 238, .14); overflow: hidden; }
       #levelFill { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #76f6ee, #a98bff, #ff83c7); box-shadow: 0 0 12px #77f6ea; transition: width .08s linear; }
+      .sensitivity-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+      .sensitivity-row .section-label { margin: 0; }
+      #sensitivityValue { color: #8deee7; font: 700 13px ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      #sensitivity { display: block; width: 100%; height: 20px; margin: 7px 0 0; accent-color: #83ece5; cursor: pointer; }
       .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 14px; margin-top: 15px; padding: 6px 14px; border: 1px solid rgba(174, 206, 240, .13); border-radius: 13px; background: rgba(255, 255, 255, .035); }
       .metric { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(174, 206, 240, .09); }
       .metric:nth-last-child(-n+2) { border-bottom: 0; }
@@ -76,6 +80,8 @@
       </div>
       <div class="level-row"><span class="section-label" data-i18n="volume">INPUT LEVEL</span><strong id="volume">000</strong></div>
       <div class="level-track" aria-hidden="true"><span id="levelFill"></span></div>
+      <div class="sensitivity-row"><label class="section-label" for="sensitivity" data-i18n="sensitivityLabel">SENSITIVITY</label><output id="sensitivityValue" for="sensitivity">1.0x</output></div>
+      <input id="sensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1" aria-label="Sensitivity" />
       <div class="metrics" id="analysis" role="group" aria-label="Frequency analysis">
         <div class="metric"><span class="metric-label" data-i18n="bassLabel">Bass</span><strong class="metric-value" id="bass">0%</strong></div>
         <div class="metric"><span class="metric-label" data-i18n="midLabel">Mid</span><strong class="metric-value" id="mid">0%</strong></div>
@@ -85,6 +91,7 @@
       <div class="actions">
         <button class="primary" id="micButton" type="button" aria-pressed="false">Turn on microphone</button>
         <button id="uploadButton" type="button" data-i18n="uploadButton">Upload music</button>
+        <button class="capture" id="demoButton" type="button" aria-pressed="false">Play Demo Track</button>
         <button class="capture" id="captureButton" type="button" data-i18n="captureButton">Capture Poster</button>
         <input id="fileInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" aria-label="Choose an MP3 or WAV file" />
       </div>

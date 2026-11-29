@@ -64,4 +64,49 @@ describe('AudioInput', () => {
     expect(onAnalysis.mock.lastCall[0].mid).toBeGreaterThan(0)
     input.stop()
   })
+
+  it('applies sensitivity to the meter and frequency bands without exceeding their ranges', () => {
+    const onVolume = vi.fn()
+    const onAnalysis = vi.fn()
+    const input = new AudioInput(onVolume, () => {}, onAnalysis)
+    input.setSensitivity(2.5)
+    input.context = { sampleRate: 48000 }
+    input.analyser = {
+      fftSize: 2048,
+      frequencyBinCount: 1024,
+      getByteTimeDomainData: data => data.fill(192),
+      getByteFrequencyData: data => data.fill(255),
+    }
+    vi.stubGlobal('requestAnimationFrame', () => 1)
+    input.startMeter(input.generation)
+    expect(onVolume).toHaveBeenLastCalledWith(255)
+    expect(onAnalysis).toHaveBeenLastCalledWith(expect.objectContaining({ bass: 1, mid: 1, treble: 1 }))
+    input.setSensitivity(0.5)
+    input.startMeter(input.generation)
+    expect(onVolume).toHaveBeenLastCalledWith(64)
+    expect(onAnalysis.mock.lastCall[0].mid).toBeGreaterThan(0)
+    expect(onAnalysis.mock.lastCall[0].mid).toBeLessThan(1)
+  })
+
+  it('plays the bundled demo through the analyser', async () => {
+    const player = { src: '', addEventListener: vi.fn(), play: vi.fn().mockResolvedValue(), pause: vi.fn(), removeAttribute: vi.fn() }
+    const analyser = { fftSize: 2048, frequencyBinCount: 1024, getByteTimeDomainData: data => data.fill(128), getByteFrequencyData: data => data.fill(0), connect: vi.fn(), disconnect: vi.fn() }
+    const source = { connect: vi.fn(), disconnect: vi.fn() }
+    vi.stubGlobal('Audio', class { constructor() { return player } })
+    vi.stubGlobal('AudioContext', class {
+      sampleRate = 48000
+      destination = {}
+      async resume() {}
+      createAnalyser() { return analyser }
+      createMediaElementSource() { return source }
+    })
+    vi.stubGlobal('requestAnimationFrame', () => 1)
+    vi.stubGlobal('cancelAnimationFrame', vi.fn())
+    const input = new AudioInput(() => {})
+    expect(await input.startDemo()).toBe(true)
+    expect(player.src).toBe('./demo.m4a')
+    expect(source.connect).toHaveBeenCalledWith(analyser)
+    expect(player.play).toHaveBeenCalledOnce()
+    input.stop()
+  })
 })
