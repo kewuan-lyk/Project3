@@ -33,6 +33,7 @@ class AudioInput {
     this.generation = 0
     this.energyHistory = []
     this.sensitivity = 1
+    this.mediaPaused = false
   }
 
   setSensitivity(value) {
@@ -63,6 +64,7 @@ class AudioInput {
     this.player = null
     this.objectUrl = null
     this.energyHistory = []
+    this.mediaPaused = false
     this.onVolume(0)
     this.onAnalysis({ bass: 0, mid: 0, treble: 0, dominantFrequency: 0, beat: false, dominantHz: 0, isBeat: false })
   }
@@ -117,6 +119,34 @@ class AudioInput {
   async startFile(file, beforePlay) {
     if (!/\.(mp3|mp4)$/i.test(file?.name || '')) throw namedError('UnsupportedFileError')
     return this.startMedia(URL.createObjectURL(file), true, beforePlay)
+  }
+
+  pausePlayback() {
+    if (!this.player || this.mediaPaused) return false
+    this.player.pause()
+    this.mediaPaused = true
+    if (this.frameId !== null) cancelAnimationFrame(this.frameId)
+    this.frameId = null
+    this.energyHistory = []
+    this.onVolume(0)
+    this.onAnalysis({ bass: 0, mid: 0, treble: 0, dominantFrequency: 0, beat: false, dominantHz: 0, isBeat: false })
+    return true
+  }
+
+  async resumePlayback() {
+    const player = this.player
+    const generation = this.generation
+    if (!player || !this.mediaPaused) return false
+    await this.getContext()
+    if (generation !== this.generation || player !== this.player) return false
+    await player.play()
+    if (generation !== this.generation || player !== this.player) {
+      player.pause()
+      return false
+    }
+    this.mediaPaused = false
+    this.startMeter(generation)
+    return true
   }
 
   async startDemo() {

@@ -36,7 +36,7 @@ it('records canvas video with uploaded audio and downloads when playback ends', 
 
   const onSaved = vi.fn()
   const capture = new SoundtrackRecorder({ captureStream: () => ({ getVideoTracks: () => [videoTrack] }) }, onSaved)
-  capture.start({ getAudioTracks: () => [audioTrack] }, 'my song.mp3')
+  capture.start({ getAudioTracks: () => [audioTrack] }, 'my song.mp4')
   expect(recorder.stream.getTracks()).toEqual([videoTrack, audioTrack])
   capture.stop()
   expect(link.download).toBe('sonic-canvas-my-song.webm')

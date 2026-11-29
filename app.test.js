@@ -31,15 +31,17 @@ function setupApp() {
         if (beforePlay) await beforePlay({ getAudioTracks: () => [{}] })
         return true
       })
+      this.pausePlayback = vi.fn(() => true)
+      this.resumePlayback = vi.fn(async () => true)
       this.stop = vi.fn()
       audio = this
     }
     setSensitivity() {}
   }
   class FakeRecorder {
-    constructor() {
+    constructor(canvas, onSaved) {
       this.start = vi.fn()
-      this.stop = vi.fn()
+      this.stop = vi.fn(() => onSaved())
       recorders.push(this)
     }
   }
@@ -80,4 +82,41 @@ it.each([
     app.getAudio().onEnded()
     expect(app.recorders[0].stop).toHaveBeenCalledOnce()
   }
+})
+
+it.each([
+  ['record', true],
+  ['play', false],
+])('pauses uploaded music, finishes any %s recording, and resumes playback', async (choice, shouldRecord) => {
+  const app = setupApp()
+  const pauseButton = app.element('#pauseButton')
+  expect(pauseButton.hidden).toBe(true)
+  const file = { name: 'track.mp3' }
+  app.element('#fileInput').files = [file]
+  const change = app.element('#fileInput').dispatch('change')
+  app.dialog.returnValue = choice
+  app.dialog.dispatch('close')
+  await change
+
+  expect(pauseButton.hidden).toBe(false)
+  expect(pauseButton.textContent).toBe('Pause music')
+  await pauseButton.dispatch('click')
+  expect(app.getAudio().pausePlayback).toHaveBeenCalledOnce()
+  expect(pauseButton.textContent).toBe('Resume music')
+  expect(app.recorders).toHaveLength(shouldRecord ? 1 : 0)
+  if (shouldRecord) {
+    expect(app.recorders[0].stop).toHaveBeenCalledOnce()
+    expect(app.element('#status').textContent).toBe('Music paused. Video download started.')
+  } else {
+    expect(app.element('#status').textContent).toBe('Paused: track.mp3')
+  }
+
+  await pauseButton.dispatch('click')
+  expect(app.getAudio().resumePlayback).toHaveBeenCalledOnce()
+  expect(pauseButton.textContent).toBe('Pause music')
+  expect(app.element('#status').textContent).toBe('Playing: track.mp3')
+  if (shouldRecord) expect(app.recorders[0].start).toHaveBeenCalledOnce()
+
+  app.getAudio().onEnded()
+  expect(pauseButton.hidden).toBe(true)
 })

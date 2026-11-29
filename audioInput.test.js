@@ -44,12 +44,8 @@ describe('AudioInput', () => {
       createMediaElementSource() { return source }
       createMediaStreamDestination() { return recordingOutput }
     })
-    vi.stubGlobal('Audio', class {
-      addEventListener() {}
-      async play() {}
-      pause() {}
-      removeAttribute() {}
-    })
+    const player = { addEventListener: vi.fn(), play: vi.fn().mockResolvedValue(), pause: vi.fn(), removeAttribute: vi.fn() }
+    vi.stubGlobal('Audio', class { constructor() { return player } })
     vi.stubGlobal('URL', { createObjectURL: () => 'blob:test', revokeObjectURL: vi.fn() })
     vi.stubGlobal('requestAnimationFrame', () => 1)
     vi.stubGlobal('cancelAnimationFrame', vi.fn())
@@ -68,6 +64,14 @@ describe('AudioInput', () => {
       beat: false,
     }))
     expect(onAnalysis.mock.lastCall[0].mid).toBeGreaterThan(0)
+    expect(input.pausePlayback()).toBe(true)
+    expect(player.pause).toHaveBeenCalledOnce()
+    expect(onVolume).toHaveBeenLastCalledWith(0)
+    expect(onAnalysis).toHaveBeenLastCalledWith(expect.objectContaining({ bass: 0, isBeat: false }))
+    expect(URL.revokeObjectURL).not.toHaveBeenCalled()
+    expect(await input.resumePlayback()).toBe(true)
+    expect(player.play).toHaveBeenCalledTimes(2)
+    expect(onVolume).toHaveBeenLastCalledWith(128)
     input.stop()
   })
 

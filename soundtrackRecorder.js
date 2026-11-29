@@ -50,7 +50,7 @@
           const type = this.recorder.mimeType || mimeType || 'video/webm'
           const blob = new Blob(this.chunks, { type })
           const url = URL.createObjectURL(blob)
-          const base = fileName.replace(/\.(mp3|wav)$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 50) || 'soundtrack'
+          const base = fileName.replace(/\.(mp3|mp4)$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 50) || 'soundtrack'
           const extension = type.includes('mp4') ? 'mp4' : 'webm'
           const link = document.createElement('a')
           link.href = url

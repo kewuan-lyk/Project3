@@ -45,9 +45,11 @@
       .actions button:hover { transform: translateY(-1px); background: rgba(255, 255, 255, .13); }
       .actions button.primary { border-color: rgba(126, 245, 237, .64); background: #83ece5; color: #071721; }
       .actions button.primary:hover { background: #affaf1; }
+      .actions button#pauseButton { grid-column: 1 / -1; }
       .actions button.capture { grid-column: 1 / -1; border-color: rgba(168, 151, 255, .36); background: linear-gradient(100deg, rgba(96, 223, 220, .12), rgba(143, 106, 246, .15), rgba(245, 103, 183, .13)); }
       .actions button.capture:hover { background: linear-gradient(100deg, rgba(96, 223, 220, .22), rgba(143, 106, 246, .23), rgba(245, 103, 183, .21)); }
       .actions button:disabled { opacity: .55; cursor: wait; transform: none; }
+      .actions button[hidden] { display: none; }
       .panel[hidden] { display: none; }
       .top-actions { position: fixed; z-index: 3; top: 20px; right: 22px; display: flex; gap: 8px; }
       .top-actions button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(183, 218, 244, .28); border-radius: 11px; background: rgba(13, 17, 29, .55); color: #cce8f0; box-shadow: 0 8px 25px rgba(0, 0, 0, .22); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); font: 700 19px/1 ui-monospace, monospace; cursor: pointer; transition: opacity .2s, background .2s; }
@@ -113,6 +115,7 @@
       <div class="actions">
         <button class="primary" id="micButton" type="button" aria-pressed="false">Turn on microphone</button>
         <button id="uploadButton" type="button" data-i18n="uploadButton">Upload music</button>
+        <button id="pauseButton" type="button" aria-pressed="false" hidden>Pause music</button>
         <button class="capture" id="demoButton" type="button" aria-pressed="false">Play Demo Track</button>
         <button class="capture" id="captureButton" type="button" data-i18n="captureButton">Capture Poster</button>
         <input id="fileInput" type="file" accept=".mp3,.mp4,audio/mpeg,audio/mp4,video/mp4" aria-label="Choose an MP3 or MP4 file" />
@@ -138,7 +141,7 @@
         <li><strong data-i18n="guideModeTitle">2 · Switch visual modes</strong><span data-i18n="guideModeBody">Nebula Pulse reacts with a glowing ring and particles; Wave Terrain draws layered sound waves.</span></li>
         <li><strong data-i18n="guideSensitivityTitle">3 · Adjust sensitivity</strong><span data-i18n="guideSensitivityBody">Move the 0.5x–2.5x slider to make quiet sound subtler or the artwork more intense.</span></li>
         <li><strong data-i18n="guideDataTitle">4 · Read the signal</strong><span data-i18n="guideDataBody">Input Level shows 0–255 volume. Bass, Mid, and Treble show energy; Pitch shows the strongest frequency in Hz.</span></li>
-        <li><strong data-i18n="guideSaveTitle">5 · Save your work</strong><span data-i18n="guideSaveBody">Capture Poster downloads a PNG. When uploading music, choose Record & play to download a video with the full song after it ends.</span></li>
+        <li><strong data-i18n="guideSaveTitle">5 · Save your work</strong><span data-i18n="guideSaveBody">Capture Poster downloads a PNG. Record &amp; play saves a video when the song ends or you pause it; resuming the song does not restart recording.</span></li>
         <li><strong data-i18n="guideClearTitle">6 · Enjoy a clean canvas</strong><span data-i18n="guideClearBody">Use the top-right menu button or press Space outside controls to hide or show the panel.</span></li>
       </ol>
     </dialog>
