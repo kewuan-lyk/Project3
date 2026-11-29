@@ -34,12 +34,15 @@ describe('AudioInput', () => {
     }
     const source = { connect: vi.fn(), disconnect: vi.fn() }
     const destination = {}
+    const recordingStream = { getAudioTracks: () => [{}] }
+    const recordingOutput = { stream: recordingStream }
     vi.stubGlobal('AudioContext', class {
       destination = destination
       sampleRate = 48000
       async resume() {}
       createAnalyser() { return analyser }
       createMediaElementSource() { return source }
+      createMediaStreamDestination() { return recordingOutput }
     })
     vi.stubGlobal('Audio', class {
       addEventListener() {}
@@ -52,9 +55,12 @@ describe('AudioInput', () => {
     vi.stubGlobal('cancelAnimationFrame', vi.fn())
 
     const input = new AudioInput(onVolume, () => {}, onAnalysis)
-    expect(await input.startFile({ name: 'song.wav' })).toBe(true)
+    const beforePlay = vi.fn()
+    expect(await input.startFile({ name: 'song.wav' }, beforePlay)).toBe(true)
     expect(source.connect).toHaveBeenCalledWith(analyser)
     expect(analyser.connect).toHaveBeenCalledWith(destination)
+    expect(analyser.connect).toHaveBeenCalledWith(recordingOutput)
+    expect(beforePlay).toHaveBeenCalledWith(recordingStream)
     expect(onVolume).toHaveBeenLastCalledWith(128)
     expect(onAnalysis).toHaveBeenLastCalledWith(expect.objectContaining({
       bass: 0,

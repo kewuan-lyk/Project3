@@ -4,6 +4,8 @@ A plain HTML, CSS and JavaScript Web Audio demo. Double-click `index.html` to op
 
 The bundled `demo.m4a` is a 32-second excerpt from [Ghosts & Heroes by Bobjt](https://opengameart.org/content/ghosts-heroes), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). It is encoded as AAC/M4A to keep the download small and plays directly in Chrome without uploading a file. See [DEMO_AUDIO_LICENSE.md](DEMO_AUDIO_LICENSE.md) for source and edit details.
 
+When you upload an MP3 or WAV file, the page asks whether to record the full soundtrack. Choose **Record & play** to capture the Canvas animation and the uploaded audio into a video; recording stops automatically when the song ends and downloads as WebM (or MP4 when supported by the browser). Choose **Play only** for normal playback. The recording is made locally in the browser with `canvas.captureStream()`, Web Audio, and `MediaRecorder`; no screen sharing permission is needed. A long song can produce a large video file.
+
 `audioMath.js` works as a browser script or a Node import:
 
 ```html

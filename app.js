@@ -1,6 +1,7 @@
 const { AudioInput } = globalThis.SonicCanvasAudio
 const { CanvasArt } = globalThis.SonicCanvasVisuals
 const { capturePoster } = globalThis.SonicCanvasPoster
+const { SoundtrackRecorder } = globalThis.SonicCanvasRecording
 
 const translations = {
   en: {
@@ -18,6 +19,8 @@ const translations = {
     canvasUnavailable: 'This browser does not support Canvas 2D. Audio controls are still available.',
     micFailed: 'Could not start the microphone. Please check your device and try again.',
     fileType: 'Please choose an MP3 or WAV music file.', fileFailed: 'Could not play this file. Try another MP3 or WAV file.',
+    recordTitle: 'Record the full soundtrack?', recordDescription: 'Save the animated artwork with your music as a video. Recording ends when the song ends.',
+    playOnlyButton: 'Play only', recordButton: 'Record & play', recording: 'Recording artwork and music: {name}', recordSaving: 'Finishing your video…', recordSaved: 'Video download started.', recordFailed: 'Could not save the video. Please try again.', recordUnavailable: 'Video recording is unavailable in this browser. Your music is still playing.',
   },
   zh: {
     eyebrow: '实时声音艺术', modeLabel: '视觉模式', nebulaMode: '星云脉冲', terrainMode: '声波山脉',
@@ -34,6 +37,8 @@ const translations = {
     canvasUnavailable: '浏览器不支持 Canvas 2D，但声音控制仍可使用。',
     micFailed: '无法开启麦克风，请检查设备后重试。',
     fileType: '请选择 MP3 或 WAV 音乐文件。', fileFailed: '无法播放这个文件，请换一个 MP3 或 WAV 文件试试。',
+    recordTitle: '记录完整的音乐波动画面吗？', recordDescription: '将动态画布和音乐一起保存为视频，歌曲结束时自动停止录制。',
+    playOnlyButton: '只播放', recordButton: '录制并播放', recording: '正在录制画面和音乐：{name}', recordSaving: '正在完成视频…', recordSaved: '视频已开始下载。', recordFailed: '无法保存视频，请重试。', recordUnavailable: '此浏览器无法录制视频，但音乐会继续播放。',
   },
   es: {
     eyebrow: 'ARTE DE AUDIO EN VIVO', modeLabel: 'MODO VISUAL', nebulaMode: 'Pulso nebular', terrainMode: 'Terreno sonoro',
@@ -50,6 +55,8 @@ const translations = {
     canvasUnavailable: 'Este navegador no admite Canvas 2D. Los controles de audio siguen disponibles.',
     micFailed: 'No se pudo iniciar el micrófono. Revisa el dispositivo e inténtalo de nuevo.',
     fileType: 'Elige un archivo de música MP3 o WAV.', fileFailed: 'No se pudo reproducir el archivo. Prueba con otro MP3 o WAV.',
+    recordTitle: '¿Grabar toda la canción?', recordDescription: 'Guarda el arte animado con la música en un video. La grabación termina cuando acaba la canción.',
+    playOnlyButton: 'Solo reproducir', recordButton: 'Grabar y reproducir', recording: 'Grabando arte y música: {name}', recordSaving: 'Finalizando el video…', recordSaved: 'Comenzó la descarga del video.', recordFailed: 'No se pudo guardar el video. Inténtalo de nuevo.', recordUnavailable: 'Este navegador no puede grabar video. La música seguirá sonando.',
   },
 }
 
@@ -60,6 +67,7 @@ const captureButton = document.querySelector('#captureButton')
 const languageSelect = document.querySelector('#language')
 const statusElement = document.querySelector('#status')
 const fileInput = document.querySelector('#fileInput')
+const recordDialog = document.querySelector('#recordDialog')
 const micButton = document.querySelector('#micButton')
 const demoButton = document.querySelector('#demoButton')
 const sensitivityInput = document.querySelector('#sensitivity')
@@ -87,6 +95,7 @@ let statusIsError = false
 let panelHidden = false
 let art = null
 let latestAnalysis = { bass: 0, mid: 0, treble: 0, dominantHz: 0 }
+let activeRecording = null
 
 function translate(key, name = '') {
   return (translations[language][key] || translations.en[key] || key).replace('{name}', name)
@@ -102,6 +111,22 @@ function setStatus(key, isError = false, name = '') {
   statusIsError = isError
   statusName = name
   renderStatus()
+}
+
+function askRecordSoundtrack() {
+  if (!recordDialog.showModal) return Promise.resolve(window.confirm(translate('recordDescription')))
+  return new Promise(resolve => {
+    recordDialog.returnValue = 'play'
+    recordDialog.addEventListener('close', () => resolve(recordDialog.returnValue === 'record'), { once: true })
+    recordDialog.showModal()
+  })
+}
+
+function stopRecording() {
+  const recording = activeRecording
+  activeRecording = null
+  recording?.stop()
+  return Boolean(recording)
 }
 
 function updateMicButton() {
@@ -179,7 +204,7 @@ const audio = new AudioInput(
     demoActive = false
     demoPending = false
     updateDemoButton()
-    setStatus('ended')
+    setStatus(stopRecording() ? 'recordSaving' : 'ended')
   },
   ({ bass, mid, treble, dominantHz, isBeat }) => {
     latestAnalysis = { bass, mid, treble, dominantHz }
@@ -250,6 +275,7 @@ micButton.addEventListener('click', async () => {
   }
 
   const request = ++sourceRequest
+  stopRecording()
   demoActive = false
   demoPending = false
   updateDemoButton()
@@ -288,6 +314,7 @@ demoButton.addEventListener('click', async () => {
   }
 
   const request = ++sourceRequest
+  stopRecording()
   micActive = false
   micPending = false
   updateMicButton()
@@ -318,7 +345,9 @@ fileInput.addEventListener('change', async () => {
     setStatus('fileType', true)
     return
   }
+  const shouldRecord = await askRecordSoundtrack()
   const request = ++sourceRequest
+  stopRecording()
   demoActive = false
   demoPending = false
   updateDemoButton()
@@ -326,13 +355,29 @@ fileInput.addEventListener('change', async () => {
   micPending = false
   updateMicButton()
   setStatus('loading')
+  let recordingUnavailable = false
   try {
-    if (await audio.startFile(file) && request === sourceRequest) setStatus('playing', false, file.name)
+    const beforePlay = shouldRecord ? stream => {
+      try {
+        const recording = new SoundtrackRecorder(canvas,
+          () => { if (request === sourceRequest) setStatus('recordSaved') },
+          () => { if (request === sourceRequest) setStatus('recordFailed', true) },
+        )
+        recording.start(stream, file.name)
+        activeRecording = recording
+      } catch {
+        recordingUnavailable = true
+      }
+    } : undefined
+    if (await audio.startFile(file, beforePlay) && request === sourceRequest) {
+      setStatus(recordingUnavailable ? 'recordUnavailable' : shouldRecord ? 'recording' : 'playing', recordingUnavailable, file.name)
+    }
   } catch (error) {
+    stopRecording()
     if (request === sourceRequest) setStatus(error?.name === 'UnsupportedAudioError' ? 'audioUnavailable' : 'fileFailed', true)
   }
 })
 
-window.addEventListener('pagehide', () => { void audio.close().catch(() => {}) })
+window.addEventListener('pagehide', () => { stopRecording(); void audio.close().catch(() => {}) })
 renderLanguage()
 updateModeButtons()

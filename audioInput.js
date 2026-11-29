@@ -114,16 +114,16 @@ class AudioInput {
     }
   }
 
-  async startFile(file) {
+  async startFile(file, beforePlay) {
     if (!/\.(mp3|wav)$/i.test(file?.name || '')) throw namedError('UnsupportedFileError')
-    return this.startMedia(URL.createObjectURL(file), true)
+    return this.startMedia(URL.createObjectURL(file), true, beforePlay)
   }
 
   async startDemo() {
     return this.startMedia('./demo.m4a')
   }
 
-  async startMedia(src, revokeOnStop = false) {
+  async startMedia(src, revokeOnStop = false, beforePlay) {
     this.stop()
     const generation = this.generation
     if (revokeOnStop) this.objectUrl = src
@@ -137,6 +137,12 @@ class AudioInput {
       this.source = context.createMediaElementSource(this.player)
       this.source.connect(this.analyser)
       this.analyser.connect(context.destination)
+      if (beforePlay) {
+        const recordingOutput = context.createMediaStreamDestination()
+        this.analyser.connect(recordingOutput)
+        await beforePlay(recordingOutput.stream)
+        if (generation !== this.generation) return false
+      }
       this.player.addEventListener('ended', () => {
         if (generation !== this.generation) return
         this.stop()
