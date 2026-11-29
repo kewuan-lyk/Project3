@@ -8,7 +8,7 @@ const translations = {
     eyebrow: 'LIVE AUDIO ART', modeLabel: 'VISUAL MODE', nebulaMode: 'Nebula Pulse', terrainMode: 'Wave Terrain',
     volume: 'INPUT LEVEL', sensitivityLabel: 'SENSITIVITY', bassLabel: 'Bass', midLabel: 'Mid', trebleLabel: 'Treble', pitchLabel: 'Pitch',
     controlsLabel: 'Sonic Canvas controls', canvasLabel: 'Audio reactive generative art', analysisLabel: 'Frequency analysis', languageLabel: 'Language',
-    micButton: 'Turn on microphone', micOffButton: 'Turn off microphone', uploadButton: 'Upload music', demoButton: 'Play Demo Track', demoOffButton: 'Stop Demo Track', captureButton: 'Capture Poster', fileLabel: 'Choose an MP3 or WAV file',
+    micButton: 'Turn on microphone', micOffButton: 'Turn off microphone', uploadButton: 'Upload music', demoButton: 'Play Demo Track', demoOffButton: 'Stop Demo Track', captureButton: 'Capture Poster', fileLabel: 'Choose an MP3 or MP4 file',
     panelHide: 'Hide controls', panelShow: 'Show controls', capturing: 'Rendering your poster…', posterSaved: 'Poster download started.', posterFailed: 'Could not save the poster. Please try again.',
     ready: 'Choose an audio source to begin.', requesting: 'Requesting microphone access…', micReady: 'Microphone is on. Try speaking or clapping.',
     micStopped: 'Microphone is off.', loading: 'Loading your music…', playing: 'Playing: {name}', demoPlaying: 'Playing demo: Ghosts & Heroes', demoStopped: 'Demo stopped.', demoFailed: 'Could not play the demo. Check that demo.mp3 is beside index.html, then try again.', ended: 'Playback ended. Choose another audio source.',
@@ -18,11 +18,11 @@ const translations = {
     audioUnavailable: 'Your browser does not support Web Audio. Try a current browser.',
     canvasUnavailable: 'This browser does not support Canvas 2D. Audio controls are still available.',
     micFailed: 'Could not start the microphone. Please check your device and try again.',
-    fileType: 'Please choose an MP3 or WAV music file.', fileFailed: 'Could not play this file. Try another MP3 or WAV file.',
+    fileType: 'Please choose an MP3 or MP4 file.', fileFailed: 'Could not play this file. Try another MP3 or MP4 file with a supported audio track.',
     recordTitle: 'Record the full soundtrack?', recordDescription: 'Save the animated artwork with your music as a video. Recording ends when the song ends.',
     playOnlyButton: 'Play only', recordButton: 'Record & play', recording: 'Recording artwork and music: {name}', recordSaving: 'Finishing your video…', recordSaved: 'Video download started.', recordFailed: 'Could not save the video. Please try again.', recordUnavailable: 'Video recording is unavailable in this browser. Your music is still playing.',
     guideButton: 'User guide', guideClose: 'Close guide', guideEyebrow: 'GET STARTED', guideTitle: 'User guide', guideIntro: 'Make sound, shape the artwork, and save what you create.',
-    guideSourceTitle: '1 · Choose a sound source', guideSourceBody: 'Turn on your microphone, upload an MP3/WAV file, or play the built-in demo. Allow microphone access when your browser asks.',
+    guideSourceTitle: '1 · Choose a sound source', guideSourceBody: 'Turn on your microphone, upload an MP3/MP4 file, or play the built-in demo. Allow microphone access when your browser asks.',
     guideModeTitle: '2 · Switch visual modes', guideModeBody: 'Nebula Pulse reacts with a glowing ring and particles; Wave Terrain draws layered sound waves.',
     guideSensitivityTitle: '3 · Adjust sensitivity', guideSensitivityBody: 'Move the 0.5x–2.5x slider to make quiet sound subtler or the artwork more intense.',
     guideDataTitle: '4 · Read the signal', guideDataBody: 'Input Level shows 0–255 volume. Bass, Mid, and Treble show energy; Pitch shows the strongest frequency in Hz.',
@@ -33,7 +33,7 @@ const translations = {
     eyebrow: '实时声音艺术', modeLabel: '视觉模式', nebulaMode: '星云脉冲', terrainMode: '声波山脉',
     volume: '输入音量', sensitivityLabel: '敏感度', bassLabel: '低音', midLabel: '中音', trebleLabel: '高音', pitchLabel: '主频率',
     controlsLabel: '声波画布控制栏', canvasLabel: '随声音变化的生成式艺术', analysisLabel: '频率分析', languageLabel: '语言',
-    micButton: '开启麦克风', micOffButton: '关闭麦克风', uploadButton: '上传音乐', demoButton: '播放内置示例音乐', demoOffButton: '停止示例音乐', captureButton: '保存海报', fileLabel: '选择 MP3 或 WAV 文件',
+    micButton: '开启麦克风', micOffButton: '关闭麦克风', uploadButton: '上传音乐', demoButton: '播放内置示例音乐', demoOffButton: '停止示例音乐', captureButton: '保存海报', fileLabel: '选择 MP3 或 MP4 文件',
     panelHide: '隐藏控制栏', panelShow: '展开控制栏', capturing: '正在生成海报…', posterSaved: '海报已开始下载。', posterFailed: '无法保存海报，请重试。',
     ready: '选择声音来源，开始绘画。', requesting: '正在请求麦克风权限…', micReady: '麦克风已开启，试着说话或拍手。',
     micStopped: '麦克风已关闭。', loading: '正在载入音乐…', playing: '正在播放：{name}', demoPlaying: '正在播放示例：Ghosts & Heroes', demoStopped: '示例音乐已停止。', demoFailed: '无法播放示例音乐。请确认 demo.mp3 与 index.html 在同一目录，然后重试。', ended: '播放结束，可以继续选择声音来源。',
@@ -43,11 +43,11 @@ const translations = {
     audioUnavailable: '浏览器不支持 Web Audio。请使用较新的浏览器。',
     canvasUnavailable: '浏览器不支持 Canvas 2D，但声音控制仍可使用。',
     micFailed: '无法开启麦克风，请检查设备后重试。',
-    fileType: '请选择 MP3 或 WAV 音乐文件。', fileFailed: '无法播放这个文件，请换一个 MP3 或 WAV 文件试试。',
+    fileType: '请选择 MP3 或 MP4 文件。', fileFailed: '无法播放这个文件，请换一个含有受支持音轨的 MP3 或 MP4 文件试试。',
     recordTitle: '记录完整的音乐波动画面吗？', recordDescription: '将动态画布和音乐一起保存为视频，歌曲结束时自动停止录制。',
     playOnlyButton: '只播放', recordButton: '录制并播放', recording: '正在录制画面和音乐：{name}', recordSaving: '正在完成视频…', recordSaved: '视频已开始下载。', recordFailed: '无法保存视频，请重试。', recordUnavailable: '此浏览器无法录制视频，但音乐会继续播放。',
     guideButton: '使用指南', guideClose: '关闭指南', guideEyebrow: '快速上手', guideTitle: '使用指南', guideIntro: '用声音塑造画面，保存你的作品。',
-    guideSourceTitle: '1 · 选择声音来源', guideSourceBody: '开启麦克风、上传 MP3/WAV 文件，或播放内置示例。浏览器询问时请允许麦克风权限。',
+    guideSourceTitle: '1 · 选择声音来源', guideSourceBody: '开启麦克风、上传 MP3/MP4 文件，或播放内置示例。浏览器询问时请允许麦克风权限。',
     guideModeTitle: '2 · 切换视觉模式', guideModeBody: '星云脉冲会生成发光圆环与粒子；声波山脉会绘制层叠的波浪线。',
     guideSensitivityTitle: '3 · 调节敏感度', guideSensitivityBody: '拖动 0.5x–2.5x 滑块，让安静声音的效果更轻柔或让画面更强烈。',
     guideDataTitle: '4 · 读懂声音数据', guideDataBody: '输入音量显示 0–255 的数值；低音、中音、高音显示能量；主频率以 Hz 显示最强频率。',
@@ -58,7 +58,7 @@ const translations = {
     eyebrow: 'ARTE DE AUDIO EN VIVO', modeLabel: 'MODO VISUAL', nebulaMode: 'Pulso nebular', terrainMode: 'Terreno sonoro',
     volume: 'NIVEL DE ENTRADA', sensitivityLabel: 'SENSIBILIDAD', bassLabel: 'Graves', midLabel: 'Medios', trebleLabel: 'Agudos', pitchLabel: 'Frecuencia',
     controlsLabel: 'Controles de Sonic Canvas', canvasLabel: 'Arte generativo que responde al sonido', analysisLabel: 'Análisis de frecuencias', languageLabel: 'Idioma',
-    micButton: 'Activar micrófono', micOffButton: 'Desactivar micrófono', uploadButton: 'Subir música', demoButton: 'Reproducir demo', demoOffButton: 'Detener demo', captureButton: 'Capturar póster', fileLabel: 'Elegir un archivo MP3 o WAV',
+    micButton: 'Activar micrófono', micOffButton: 'Desactivar micrófono', uploadButton: 'Subir música', demoButton: 'Reproducir demo', demoOffButton: 'Detener demo', captureButton: 'Capturar póster', fileLabel: 'Elegir un archivo MP3 o MP4',
     panelHide: 'Ocultar controles', panelShow: 'Mostrar controles', capturing: 'Creando el póster…', posterSaved: 'La descarga del póster ha comenzado.', posterFailed: 'No se pudo guardar el póster. Inténtalo de nuevo.',
     ready: 'Elige una fuente de audio para empezar.', requesting: 'Solicitando acceso al micrófono…', micReady: 'El micrófono está activo. Habla o da una palmada.',
     micStopped: 'El micrófono está apagado.', loading: 'Cargando tu música…', playing: 'Reproduciendo: {name}', demoPlaying: 'Reproduciendo demo: Ghosts & Heroes', demoStopped: 'Demo detenida.', demoFailed: 'No se pudo reproducir la demo. Comprueba que demo.mp3 esté junto a index.html.', ended: 'Terminó la reproducción. Elige otra fuente de audio.',
@@ -68,11 +68,11 @@ const translations = {
     audioUnavailable: 'Tu navegador no admite Web Audio. Prueba con un navegador actualizado.',
     canvasUnavailable: 'Este navegador no admite Canvas 2D. Los controles de audio siguen disponibles.',
     micFailed: 'No se pudo iniciar el micrófono. Revisa el dispositivo e inténtalo de nuevo.',
-    fileType: 'Elige un archivo de música MP3 o WAV.', fileFailed: 'No se pudo reproducir el archivo. Prueba con otro MP3 o WAV.',
+    fileType: 'Elige un archivo MP3 o MP4.', fileFailed: 'No se pudo reproducir el archivo. Prueba con otro MP3 o MP4 que tenga una pista de audio compatible.',
     recordTitle: '¿Grabar toda la canción?', recordDescription: 'Guarda el arte animado con la música en un video. La grabación termina cuando acaba la canción.',
     playOnlyButton: 'Solo reproducir', recordButton: 'Grabar y reproducir', recording: 'Grabando arte y música: {name}', recordSaving: 'Finalizando el video…', recordSaved: 'Comenzó la descarga del video.', recordFailed: 'No se pudo guardar el video. Inténtalo de nuevo.', recordUnavailable: 'Este navegador no puede grabar video. La música seguirá sonando.',
     guideButton: 'Guía de uso', guideClose: 'Cerrar guía', guideEyebrow: 'PRIMEROS PASOS', guideTitle: 'Guía de uso', guideIntro: 'Crea arte con sonido y guarda tu obra.',
-    guideSourceTitle: '1 · Elige una fuente de audio', guideSourceBody: 'Activa el micrófono, sube un archivo MP3/WAV o reproduce la demo. Permite el acceso al micrófono cuando el navegador lo solicite.',
+    guideSourceTitle: '1 · Elige una fuente de audio', guideSourceBody: 'Activa el micrófono, sube un archivo MP3/MP4 o reproduce la demo. Permite el acceso al micrófono cuando el navegador lo solicite.',
     guideModeTitle: '2 · Cambia el modo visual', guideModeBody: 'Pulso nebular crea un anillo luminoso y partículas; Terreno sonoro dibuja ondas superpuestas.',
     guideSensitivityTitle: '3 · Ajusta la sensibilidad', guideSensitivityBody: 'Mueve el control de 0.5x a 2.5x para suavizar o intensificar la reacción al sonido.',
     guideDataTitle: '4 · Lee la señal', guideDataBody: 'El nivel de entrada muestra el volumen de 0 a 255. Graves, Medios y Agudos indican energía; Frecuencia muestra el pico en Hz.',
@@ -373,7 +373,7 @@ fileInput.addEventListener('change', async () => {
   const file = fileInput.files?.[0]
   fileInput.value = ''
   if (!file) return
-  if (!/\.(mp3|wav)$/i.test(file.name)) {
+  if (!/\.(mp3|mp4)$/i.test(file.name)) {
     setStatus('fileType', true)
     return
   }

@@ -401,3 +401,23 @@ Form submission Unable to confirm submission; the FORM_LINK_TODO you provided ap
 
 
 13:25
+
+Modify it to support mp3/mp4 file input instead of wav. Modify it in the guide as well; don’t touch other places. I will modify the readme myself.
+
+
+
+
+
+
+
+13:34
+
+
+
+
+
+Time taken 2 minutes 38 seconds
+
+Changed upload format to MP3/MP4, updated file selector, tips and usage guide in three languages; WAV uploads are now rejected. All 15 tests of `npm test` passed.
+
+The README has not been changed, and any changes you have not submitted before will still be retained. The browser automation extension blocks local file uploads, so actual MP4 playback has not yet been verified in the browser; the MP4 also needs to contain a browser-supported audio track.

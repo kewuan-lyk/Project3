@@ -115,7 +115,7 @@ class AudioInput {
   }
 
   async startFile(file, beforePlay) {
-    if (!/\.(mp3|wav)$/i.test(file?.name || '')) throw namedError('UnsupportedFileError')
+    if (!/\.(mp3|mp4)$/i.test(file?.name || '')) throw namedError('UnsupportedFileError')
     return this.startMedia(URL.createObjectURL(file), true, beforePlay)
   }
 

@@ -63,7 +63,7 @@ it.each([
   ['play', false],
 ])('asks before uploaded music and handles the %s choice', async (choice, shouldRecord) => {
   const app = setupApp()
-  const file = { name: 'track.wav' }
+  const file = { name: 'track.mp4' }
   app.element('#fileInput').files = [file]
   const change = app.element('#fileInput').dispatch('change')
   expect(app.dialog.showModal).toHaveBeenCalledOnce()

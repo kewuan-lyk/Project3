@@ -21,7 +21,7 @@ describe('AudioInput', () => {
     await expect(input.startMicrophone()).rejects.toMatchObject({ name })
   })
 
-  it('accepts WAV playback and sends its waveform through the meter', async () => {
+  it('accepts MP4 playback and sends its waveform through the meter', async () => {
     const onVolume = vi.fn()
     const onAnalysis = vi.fn()
     const analyser = {
@@ -56,7 +56,7 @@ describe('AudioInput', () => {
 
     const input = new AudioInput(onVolume, () => {}, onAnalysis)
     const beforePlay = vi.fn()
-    expect(await input.startFile({ name: 'song.wav' }, beforePlay)).toBe(true)
+    expect(await input.startFile({ name: 'song.mp4' }, beforePlay)).toBe(true)
     expect(source.connect).toHaveBeenCalledWith(analyser)
     expect(analyser.connect).toHaveBeenCalledWith(destination)
     expect(analyser.connect).toHaveBeenCalledWith(recordingOutput)
@@ -69,6 +69,11 @@ describe('AudioInput', () => {
     }))
     expect(onAnalysis.mock.lastCall[0].mid).toBeGreaterThan(0)
     input.stop()
+  })
+
+  it('rejects WAV uploads', async () => {
+    const input = new AudioInput(() => {})
+    await expect(input.startFile({ name: 'song.wav' })).rejects.toMatchObject({ name: 'UnsupportedFileError' })
   })
 
   it('applies sensitivity to the meter and frequency bands without exceeding their ranges', () => {

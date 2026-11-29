@@ -1,33 +1,61 @@
 # Sonic Canvas
 
-A plain HTML, CSS and JavaScript Web Audio demo. Open it on GitHub Pages or from a local server for reliable browser audio; direct `file://` opening can restrict media access. The page starts in English and also supports Chinese and Spanish. The full-screen Canvas has two switchable modes: Nebula Pulse (audio-reactive ring, orbiting particles, and beat bursts) and Wave Terrain (layered, perspective wave lines). A glass control panel shows input volume, bass/mid/treble percentages, and dominant frequency for microphone input, a local MP3/WAV file, or the bundled 32-second demo. The **Sensitivity** slider amplifies the displayed volume and frequency-band energy from 0.5x to 2.5x. Use **Capture Poster** to download a PNG of the current canvas with an audio-data watermark. Use the small top-right button or press Space outside form controls to hide or show the panel.
+**Live Demo:** [https://kewuan-lyk.github.io/Project3/](https://kewuan-lyk.github.io/Project3/)
 
-The bundled `demo.mp3` is a 32-second excerpt from [Ghosts & Heroes by Bobjt](https://opengameart.org/content/ghosts-heroes), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). `demo.m4a` is kept as a fallback if MP3 playback fails. Both play without uploading a file. See [DEMO_AUDIO_LICENSE.md](DEMO_AUDIO_LICENSE.md) for source and edit details.
+Sonic Canvas is an interactive browser-based audio visualizer that turns live sound or music into generative art. I built it using plain HTML, CSS, JavaScript, the Web Audio API, and HTML5 Canvas 2D, so everything runs directly in the browser without needing a backend server.
 
-When you upload an MP3 or WAV file, the page asks whether to record the full soundtrack. Choose **Record & play** to capture the Canvas animation and the uploaded audio into a video; recording stops automatically when the song ends and downloads as WebM (or MP4 when supported by the browser). Choose **Play only** for normal playback. The recording is made locally in the browser with `canvas.captureStream()`, Web Audio, and `MediaRecorder`; no screen sharing permission is needed. A long song can produce a large video file.
 
-`audioMath.js` works as a browser script or a Node import:
 
-```html
-<script src="./audioMath.js"></script>
-<script>
-  const { extractFrequencyBands, estimateDominantFrequency, detectBeat } = SonicCanvasMath
-</script>
-```
+# Features
 
-```js
-import { extractFrequencyBands, estimateDominantFrequency, detectBeat } from './audioMath.js'
-```
+-Supports live microphone input, local mp3/mp4 file uploads, and a demo track so visitors can test the visuals right away. If microphone permission is denied or unavailable, the page displays a clear error message.
+- Uses FFT spectrum data to split audio into normalized Bass(20–250 Hz), Mid(250–2000 Hz), and Treble(2000+ Hz) bands, calculates the real-time dominant frequency in Hz, and triggers particle bursts when a heavy beat is detected.
+- Switch between Nebula Pulse and Wave Terrain. Includes a Sensitivity slider, a menu to hide the UI panel, and support for English, Chinese, and Spanish.
+- Button to capture poster which saves a PNG snapshot of the current frame with a data watermark including its data. Uploaded tracks also support recording and playing, which captures both the canvas animation and audio track into a downloadable video.
 
-To test audio from the local folder, serve it on localhost:
+
+
+# How to Use
+
+1. Open the website in a modern desktop browser.
+2. Watch the user guide at the right top.
+3. Click Play Demo Track for an preview, or choose Turn on microphone/Upload music to use your own audio.
+4. Switch between Nebula Pulse and Wave Terrain, and adjust the Sensitivity slider to match your volume level.
+5. Click Capture Poster anytime to download a still artwork, or press 'Space' to hide the control panel for a clean full-screen view.
+6. Try different languages.
+
+
+
+# What I'm Most Proud Of
+
+My favorite part of this project is the visualization of audio, which is indeed my initial idea and motivation of building this project. The sound is both listenable and visible through this website. Watching the glowing pulse with every heavy bass beat in Nebula Pulse, or seeing layered waves ripple across the screen in Wave Terrain, makes listening to music feel different. Changing the sensetivity will also change the color, providing a completely different sense of music.
+
+
+
+# Running Locally & Testing
+
+Because browsers restrict microphone access on `file://` URLs, run a quick local static server from the project root:
 
 ```bash
+git clone [https://github.com/kewuan-lyk/Project3.git](https://github.com/kewuan-lyk/Project3.git)
+cd Project3
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000. Run the tests with:
+Then visit http://localhost:8000.
+
+To run the automated unit tests (which verify the frequency math, beat detection, audio input handling, and recording logic):
 
 ```bash
 npm ci
 npm test
 ```
+
+
+# AI Tools
+I used OpenAI Codex and  as coding assistants during development to help structure the Web Audio API setup, refine the Canvas rendering math, and write Vitest test cases. Full prompt history is in prompt_log.md.
+
+
+
+# P.S
+Demo Track: The built-in demo audio is a 32-second excerpt of Ghosts & Heroes by Bobjt
